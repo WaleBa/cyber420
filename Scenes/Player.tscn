@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://ixpbnng1b0ba"]
+
+[ext_resource type="Script" uid="uid://bkhqq62fggdnv" path="res://Scripts/player.gd" id="1_kyqiw"]
+[ext_resource type="PackedScene" uid="uid://cdmmj7xnd3d0e" path="res://Assets/ff/only_NewShip-END.glb" id="2_kyqiw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kyqiw"]
+size = Vector3(0.3468628, 0.22143555, 1)
+
+[node name="Player" type="Area3D" unique_id=920272665]
+script = ExtResource("1_kyqiw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1081713230]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0.021148682, 0.014282227, 0)
+shape = SubResource("BoxShape3D_kyqiw")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1308437923]
+transform = Transform3D(-1, 0, -8.742278e-08, -1.4967517e-09, 0.99985343, 0.017120844, 8.7409965e-08, 0.017120844, -0.99985343, 0, 1.8170481, -8.994918)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=282147171]
+visible = false
+omni_range = 150.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=943406355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
+light_energy = 3.0
+omni_range = 50.0
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="." unique_id=1788731946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+light_energy = 3.0
+omni_range = 50.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=888937339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
+light_energy = 3.0
+omni_range = 50.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=495589482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 150)
+light_energy = 3.0
+omni_range = 50.0
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=137156563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
+visible = false
+omni_range = 50.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="." unique_id=1764802329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 250)
+light_energy = 3.0
+omni_range = 50.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1264318445]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="Control" type="Control" parent="." unique_id=667843040]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control" unique_id=637205089]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -284.5
+offset_top = -76.0
+offset_right = 284.5
+grow_horizontal = 2
+grow_vertical = 0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Control" unique_id=266994612]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -49.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+text = "3
+"
+
+[node name="points" type="Label" parent="Control" unique_id=1727141206]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -5.0
+offset_right = 5.0
+offset_bottom = 49.0
+grow_horizontal = 2
+scale = Vector2(2, 2)
+text = "3
+"
+
+[node name="Striker" parent="." unique_id=844696940 instance=ExtResource("2_kyqiw")]
+transform = Transform3D(-0.4, 0, -3.4969112e-08, 0, 0.4, 0, 3.4969112e-08, 0, -0.4, 0, 0, 0)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1392010185]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
