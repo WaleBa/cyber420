@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ixpbnng1b0ba"]
 
-[ext_resource type="Script" uid="uid://bkhqq62fggdnv" path="res://Scripts/player.gd" id="1_kyqiw"]
+[ext_resource type="Script" uid="uid://bkhqq62fggdnv" path="res://Player/SpaceShip/player.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://cdmmj7xnd3d0e" path="res://Assets/ff/only_NewShip-END.glb" id="2_kyqiw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kyqiw"]

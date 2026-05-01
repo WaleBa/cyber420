@@ -1,6 +1,6 @@
 extends Node3D
 
-var tunel_scene = preload("res://Scenes/TunelPiece.tscn")
+@export var tunel_scene : PackedScene
 var left_pieces = 10
 var difficulty = 4
 var GLOBAL_SPEED = 1.0

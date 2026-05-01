@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8a7f5tiuhi6y"]
 
-[ext_resource type="Script" uid="uid://c4akugnodvbn2" path="res://Scripts/hard_obstacle.gd" id="1_0f8b6"]
+[ext_resource type="Script" uid="uid://c4akugnodvbn2" path="res://Level/Tunel/hard_obstacle/hard_obstacle.gd" id="1_0f8b6"]
 [ext_resource type="PackedScene" uid="uid://psykmo8q13r2" path="res://Assets/ff/kolumna2.glb" id="2_myjwi"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_bvtuy"]

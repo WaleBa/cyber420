@@ -1,6 +1,6 @@
 extends Area3D
 
-var projectile = preload("res://Scenes/projectile.tscn")
+var projectile = preload("res://Player/projectile/projectile.tscn")
 var points = 0
 const LEFT_X = 20.0
 const RIGHT_X= -20.0

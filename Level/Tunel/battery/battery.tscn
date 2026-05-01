@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ba2isfcsmaglw"]
 
-[ext_resource type="Script" uid="uid://cnwkjj28ecjr0" path="res://Scripts/battery.gd" id="1_mjabg"]
+[ext_resource type="Script" uid="uid://cnwkjj28ecjr0" path="res://Level/Tunel/battery/battery.gd" id="1_mjabg"]
 [ext_resource type="PackedScene" uid="uid://ciryt4omr8amm" path="res://Assets/ff/bateria.glb" id="2_23u8t"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mjabg"]

@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://hnb4e65ukqhg"]
 
-[ext_resource type="PackedScene" uid="uid://ixpbnng1b0ba" path="res://Scenes/Player.tscn" id="1_0ba56"]
-[ext_resource type="Script" uid="uid://bn7mwog2bl8kd" path="res://Scripts/level.gd" id="1_8rbpu"]
-[ext_resource type="PackedScene" uid="uid://b1wco61g8a1p2" path="res://Scenes/Wall.tscn" id="4_fuudy"]
-[ext_resource type="PackedScene" uid="uid://dp64x7gcrktce" path="res://Scenes/map.tscn" id="4_xylue"]
+[ext_resource type="PackedScene" uid="uid://ixpbnng1b0ba" path="res://Player/SpaceShip/Player.tscn" id="1_0ba56"]
+[ext_resource type="Script" uid="uid://bn7mwog2bl8kd" path="res://Level/level.gd" id="1_8rbpu"]
+[ext_resource type="PackedScene" uid="uid://cyibw34jmj5mj" path="res://Level/Tunel/TunelPiece/TunelPiece.tscn" id="2_5noo7"]
+[ext_resource type="PackedScene" uid="uid://b1wco61g8a1p2" path="res://Level/Tunel/Wall/Wall.tscn" id="4_fuudy"]
+[ext_resource type="PackedScene" uid="uid://dp64x7gcrktce" path="res://UI/map/map.tscn" id="4_xylue"]
 
 [sub_resource type="Sky" id="Sky_fuudy"]
 
@@ -13,6 +14,7 @@ sky = SubResource("Sky_fuudy")
 
 [node name="Level" type="Node3D" unique_id=1649283944]
 script = ExtResource("1_8rbpu")
+tunel_scene = ExtResource("2_5noo7")
 
 [node name="Player" parent="." unique_id=920272665 instance=ExtResource("1_0ba56")]
 
