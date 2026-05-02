@@ -52,7 +52,31 @@ func _ready():
 			mm[y].append(map_grid[x][y].orientation)
 	
 	print(mm)
-
+func _process(delta: float) -> void:
+	get_input(delta)
+	
+func get_input(_delta):
+	if Input.is_action_just_released("left"):
+		meta_x = null
+			# Initialize the grid
+		FULL_OFFSET = 300 / width
+		CENTER_OFFSET = FULL_OFFSET / 4
+		map_grid.clear()
+		for y in range(height):
+			map_grid.append([])
+			for x in range(width):
+				var new_obj = map_object.new()
+				new_obj.grid_pos = Vector2(y,x)
+				map_grid[y].append(new_obj)
+			
+	# describe first object
+		map_grid[int(width / 2)][height - 1].orientation = UP   
+		to_set_pool.append(map_grid[int(width / 2)][height - 1])
+	
+		while(to_set_pool.size() > 0):
+			var obj = to_set_pool.get(randi_range(0, to_set_pool.size() - 1))
+			touch_objects(obj)
+		queue_redraw()
 
 func touch_objects(obj : map_object):
 	var o = obj.orientation
@@ -100,11 +124,7 @@ func touch_objects(obj : map_object):
 	#print(to_set_pool.get(to_set_pool.size() - 1).grid_pos)
 	#print(to_set_pool.size())
 				
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	
-	
+
 
 func draw_obj(obj : map_object, dir : int):
 	var obj_pos_a = Vector2(MAP_OFFSET + CENTER_OFFSET + obj.grid_pos.x * FULL_OFFSET+ CENTER_OFFSET, CENTER_OFFSET + obj.grid_pos.y * FULL_OFFSET+ CENTER_OFFSET)
