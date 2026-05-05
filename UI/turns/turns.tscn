@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ce5nh7a0lc5mc"]
+
+[ext_resource type="Texture2D" uid="uid://dt3wxushfvut5" path="res://Assets/Arrow Pack 1.0/Png Files Small/Big outline/Standard Black Arrow with Big Outline (1).png" id="1_7rm7f"]
+
+[node name="Turns" type="Control" unique_id=1656562528]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="forward" type="Sprite2D" parent="." unique_id=1272404165]
+visible = false
+position = Vector2(602, 254)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_7rm7f")
+
+[node name="right" type="Sprite2D" parent="." unique_id=62415581]
+visible = false
+position = Vector2(871, 424)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_7rm7f")
+
+[node name="left" type="Sprite2D" parent="." unique_id=34464409]
+visible = false
+position = Vector2(414, 420)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_7rm7f")

@@ -1,6 +1,9 @@
 extends Node3D
 
 const SPEED = 100
+var last = false
+var pre_last = false
+var deadend = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -41,3 +44,15 @@ func hide_obstacles():
 					
 			
 	
+
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	get_parent().print_chuj(self)
+	if(pre_last == true):
+		get_parent().cc()
+	elif(last == true):
+		get_parent().ccc()
+	elif(deadend == true):
+		print("DEATH DEATH DEATH DEAHT")
+		get_parent().spawning = false
+	print("hello") # Replace with function body.

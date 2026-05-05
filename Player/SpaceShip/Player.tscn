@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bkhqq62fggdnv" path="res://Player/SpaceShip/player.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://cdmmj7xnd3d0e" path="res://Assets/ff/only_NewShip-END.glb" id="2_kyqiw"]
+[ext_resource type="PackedScene" uid="uid://ce5nh7a0lc5mc" path="res://UI/turns/turns.tscn" id="2_r2d7t"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kyqiw"]
 size = Vector3(0.3468628, 0.22143555, 1)
@@ -106,6 +107,9 @@ grow_horizontal = 2
 scale = Vector2(2, 2)
 text = "3
 "
+
+[node name="Turns" parent="Control" unique_id=1656562528 instance=ExtResource("2_r2d7t")]
+layout_mode = 1
 
 [node name="Striker" parent="." unique_id=844696940 instance=ExtResource("2_kyqiw")]
 transform = Transform3D(-0.4, 0, -3.4969112e-08, 0, 0.4, 0, 3.4969112e-08, 0, -0.4, 0, 0, 0)

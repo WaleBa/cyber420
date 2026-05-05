@@ -78,12 +78,37 @@ func _physics_process(delta):
 func _on_area_entered(area: Area3D) -> void:
 	print("nn")
 	if(area is light_obstacle):
-		get_tree().reload_current_scene()
+		pass#get_tree().reload_current_scene()
 	elif(area is hard_obstacle):
-		get_tree().reload_current_scene()
+		pass#get_tree().reload_current_scene()
 	elif(area is battery):
 		bullets += 1
 		$Control/Label.text = str(bullets)
 		area.visible = false
 		points += 100
 		print("bbbbbb")
+		
+func show_arrows(left = false, right = false, forward = false):
+	if(left):
+		$Control/Turns/left.visible = true
+	if(right):
+		$Control/Turns/right.visible = true
+	if(forward):
+		$Control/Turns/forward.visible = true
+
+func hide_arrows():
+	$Control/Turns/left.visible = false
+	$Control/Turns/right.visible = false
+	$Control/Turns/forward.visible = false	
+	
+func get_track() -> int:
+	print("pos.x: " + str(position.x))
+	if(position.distance_to(Vector3(CENTER_X,0,0)) < 13.3333333333):
+		return CENTER_X
+	if(position.distance_to(Vector3(LEFT_X,0,0)) < 13.3333):
+		return LEFT_X
+	if(position.distance_to(Vector3(RIGHT_X,0,0)) < 13.3333):
+		return RIGHT_X
+	return CENTER_X
+	
+	
