@@ -5,7 +5,7 @@ var map_grid: Array[Array] = []
 var width: int = 5
 var height: int = 5
 const MAP_OFFSET = 426
-
+var seen = false
 var FULL_OFFSET
 var CENTER_OFFSET
 
@@ -93,15 +93,8 @@ func turn_forward():
 
 func get_input(_delta):
 	if Input.is_action_just_released("map_left"):
-		if(current_map_grid.left == true):
-			var new_o
-			if(current_map_grid.orientation == 0): 
-				new_o = 3
-			else:
-				new_o = current_map_grid.orientation - 1
-			var p = current_map_grid.grid_pos + grid_turns[new_o]
-			current_map_grid = map_grid[p.x][p.y]
-			queue_redraw()
+		seen = true
+		queue_redraw()
 	if Input.is_action_just_released("map_right"):
 		if(current_map_grid.right == true):
 			var new_o
@@ -247,6 +240,8 @@ func choose_and_draw_meta():
 	draw_rect(Rect2(426 + CENTER_OFFSET +meta_x * FULL_OFFSET, 0* FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)			
 
 func _draw():
+	if(seen == true):
+		return
 	draw_map()
 	print("draw")
 	for y in range(height):

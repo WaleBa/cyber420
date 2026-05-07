@@ -10,7 +10,7 @@ const SPEED = 3
 var target_x = CENTER_X
 var direction
 var bullets = 10
-
+var dis_when_turned
 
 enum {
 	RIGHT,
@@ -30,6 +30,7 @@ func get_input(_delta):
 		elif(target_x == RIGHT_X):
 			target_x = CENTER_X
 		direction = LEFT
+		dis_when_turned = position.distance_to(Vector3(target_x,0,0))
 			
 	if Input.is_action_just_released("right"):
 		if(target_x == CENTER_X):
@@ -37,6 +38,7 @@ func get_input(_delta):
 		elif(target_x == LEFT_X):
 			target_x = CENTER_X
 		direction = RIGHT
+		dis_when_turned = position.distance_to(Vector3(target_x,0,0))
 		
 	if Input.is_action_just_pressed("shoot"):
 		if(!$Timer.is_stopped()):
@@ -57,13 +59,13 @@ func get_input(_delta):
 func _physics_process(delta):
 	match(direction):
 		LEFT:
-			if(position.distance_to(Vector3(target_x,0,0)) > 2.5):
-				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(30), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
+			if(position.distance_to(Vector3(target_x,0,0)) > dis_when_turned / 2):
+				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
 			else:
 				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(0), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
 		RIGHT:
-			if(position.distance_to(Vector3(target_x,0,0)) > 2.5):
-				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(-30), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
+			if(position.distance_to(Vector3(target_x,0,0)) > dis_when_turned / 2):
+				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(-20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
 			else:
 				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(0), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
 	
@@ -109,6 +111,4 @@ func get_track() -> int:
 		return LEFT_X
 	if(position.distance_to(Vector3(RIGHT_X,0,0)) < 13.3333):
 		return RIGHT_X
-	return CENTER_X
-	
-	
+	return CENTER_X	
