@@ -50,7 +50,7 @@ func _on_timer_timeout() -> void:
 		tunel.last = true
 	tunel.position.z = 1200
 	#tunel.get_node("tunel_Textura").get_node("AnimationPlayer").play("PlaneAction_002")
-	tunel.show_obstacles(difficulty)
+	#tunel.show_obstacles(difficulty)
 	add_child(tunel)
 	GLOBAL_SPEED += 0.01
 	if($Timer.wait_time > 0.02):

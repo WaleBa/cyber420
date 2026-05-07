@@ -49,13 +49,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
 
 [node name="battery" parent="obstacles/Node3D/right_marker" unique_id=1315027585 instance=ExtResource("3_0elfb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 0)
 
 [node name="LightObstacle" parent="obstacles/Node3D/right_marker" unique_id=1878388571 instance=ExtResource("3_k8t2r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
 
 [node name="HardObstacle" parent="obstacles/Node3D/right_marker" unique_id=136585053 instance=ExtResource("2_lnt7q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
 
 [node name="center_marker" type="Marker3D" parent="obstacles/Node3D" unique_id=399628578]
 
@@ -81,7 +78,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -150)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
 
 [node name="HardObstacle" parent="obstacles/Node3D2/right_marker" unique_id=1785520217 instance=ExtResource("2_lnt7q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
 
 [node name="LightObstacle" parent="obstacles/Node3D2/right_marker" unique_id=862823419 instance=ExtResource("3_k8t2r")]
 
