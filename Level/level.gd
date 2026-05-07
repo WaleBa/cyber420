@@ -19,7 +19,7 @@ enum {
 }
 
 @export var tunel_scene : PackedScene
-var left_pieces = 3
+var left_pieces = 33
 var difficulty = 4
 var GLOBAL_SPEED = 1.0
 # Called when the node enters the scene tree for the first time.
@@ -74,7 +74,7 @@ func ccc():
 		left_pieces = 1
 		deadend = true
 	else:
-		left_pieces = 3
+		left_pieces = 33
 	
 	$Map.rd()
 	$Player.hide_arrows()

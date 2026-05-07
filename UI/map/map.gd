@@ -240,6 +240,7 @@ func choose_and_draw_meta():
 	draw_rect(Rect2(426 + CENTER_OFFSET +meta_x * FULL_OFFSET, 0* FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)			
 
 func _draw():
+	return
 	if(seen == true):
 		return
 	draw_map()

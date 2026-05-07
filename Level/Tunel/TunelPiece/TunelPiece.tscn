@@ -137,11 +137,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
 transform = Transform3D(-4.371139e-07, 0, 10, 0, 10, 0, -10, 0, -4.371139e-07, 0, 0, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1719792286]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=551827764]
+visible = false
 shape = SubResource("BoxShape3D_6ncvi")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1377642318]
+visible = false
 mesh = SubResource("BoxMesh_xshno")
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
