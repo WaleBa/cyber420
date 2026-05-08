@@ -60,6 +60,13 @@ func _on_timer_timeout() -> void:
 func ccc():
 	if(spawning == false):
 		return
+	if($Map.current_map_grid.forward == true and $Map.current_map_grid.left == false and $Map.current_map_grid.right == false):
+		print("ccc f")
+		$Map.turn_forward()
+		$Map.rd()
+		left_pieces = 3
+		return
+		
 	var track = $Player.get_track()
 	print("trackkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk: " + str(track))
 	match(track):
@@ -82,4 +89,7 @@ func ccc():
 func print_chuj(z): 
 	print("red_block: " + str($Map.current_map_grid.grid_pos)+ "  ...  " + str(z))
 func cc():
+	if($Map.current_map_grid.forward == true and $Map.current_map_grid.left == false and $Map.current_map_grid.right == false):
+		print("cc f")
+		return	
 	$Player.show_arrows($Map.current_map_grid.left, $Map.current_map_grid.right, $Map.current_map_grid.forward)

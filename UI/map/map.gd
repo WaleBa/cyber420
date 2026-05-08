@@ -85,6 +85,7 @@ func turn_right():
 			queue_redraw()
 func turn_forward():
 	if(current_map_grid.forward == true):
+			print("f ffff")
 			var new_o
 			new_o = current_map_grid.orientation
 			var p = current_map_grid.grid_pos + grid_turns[new_o]
