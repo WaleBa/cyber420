@@ -6,9 +6,7 @@ var pre_last = false
 var deadend = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
+	show_obstacles(5)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
@@ -27,12 +25,13 @@ func show_obstacles(number_of : int):
 					.get_child(randi_range(0,2)) \
 					.get_child(randi_range(0,2)) 
 					#.get_child(randi_range(0,1))
-		if(child.visible == false):
-			child.visible = true
-			child = child.get_child(randi_range(0,1))
-			child.visible = true
+		if(child.process_mode == PROCESS_MODE_DISABLED):
 			child.process_mode = Node.PROCESS_MODE_ALWAYS
-			n -= 1
+			var obs = child.get_child(randi_range(0,2))
+			if(child.get_child(0).process_mode == PROCESS_MODE_DISABLED and child.get_child(1).process_mode == PROCESS_MODE_DISABLED and child.get_child(2).process_mode == PROCESS_MODE_DISABLED ):
+				obs.visible = true
+				obs.process_mode = Node.PROCESS_MODE_ALWAYS
+				n -= 1
 	
 func hide_obstacles():
 	for child in get_node("obstacles").get_children():
@@ -40,9 +39,9 @@ func hide_obstacles():
 			for child3 in child2.get_children():
 				child3.visible = false
 				child3.process_mode = Node.PROCESS_MODE_DISABLED
-			child2.visible = false
-					
-			
+			child2.process_mode = Node.PROCESS_MODE_DISABLED
+			if(child2.get_child(0).process_mode == PROCESS_MODE_ALWAYS or child2.get_child(1).process_mode == PROCESS_MODE_ALWAYS or child2.get_child(2).process_mode == PROCESS_MODE_ALWAYS ):
+				print("gigiigigigigigigigiigigigigigigigi")
 	
 
 

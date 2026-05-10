@@ -7,6 +7,7 @@
 radius = 0.2084961
 
 [node name="HardObstacle" type="Area3D" unique_id=1878388571]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 script = ExtResource("1_0f8b6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2014035584]

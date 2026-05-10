@@ -19,7 +19,7 @@ enum {
 }
 
 @export var tunel_scene : PackedScene
-var left_pieces = 3
+var left_pieces = 33
 var difficulty = 4
 var GLOBAL_SPEED = 1.0
 # Called when the node enters the scene tree for the first time.
@@ -50,7 +50,7 @@ func _on_timer_timeout() -> void:
 		tunel.last = true
 	tunel.position.z = 1200
 	#tunel.get_node("tunel_Textura").get_node("AnimationPlayer").play("PlaneAction_002")
-	tunel.show_obstacles(difficulty)
+	#tunel.show_obstacles(difficulty)
 	add_child(tunel)
 	GLOBAL_SPEED += 0.01
 	if($Timer.wait_time > 0.02):
@@ -81,7 +81,7 @@ func ccc():
 		left_pieces = 1
 		deadend = true
 	else:
-		left_pieces = 3
+		left_pieces = 33
 	
 	$Map.rd()
 	$Player.hide_arrows()

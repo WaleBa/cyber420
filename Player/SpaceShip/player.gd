@@ -7,10 +7,13 @@ const RIGHT_X= -20.0
 const CENTER_X = 0.0
 const SPEED = 3
 
+var input_counter = 0
+var pressed = false
+var pressed_2 = false
 var target_x = CENTER_X
 var direction
 var bullets = 10
-var dis_when_turned
+var pos_when
 
 enum {
 	RIGHT,
@@ -24,23 +27,52 @@ func _process(delta: float) -> void:
 	get_input(delta)
 	
 func get_input(_delta):
-	if Input.is_action_just_released("left"):
-		if(target_x == CENTER_X):
-			target_x = LEFT_X
-		elif(target_x == RIGHT_X):
-			target_x = CENTER_X
-		direction = LEFT
-		dis_when_turned = position.distance_to(Vector3(target_x,0,0))
+	if Input.is_action_pressed("left"):
+		if(input_counter < 14 and pressed == false):
+			if(target_x == CENTER_X):
+				target_x = LEFT_X
+			elif(target_x == RIGHT_X):
+				target_x = CENTER_X
+			pos_when = position
 			
-	if Input.is_action_just_released("right"):
-		if(target_x == CENTER_X):
-			target_x = RIGHT_X
-		elif(target_x == LEFT_X):
-			target_x = CENTER_X
-		direction = RIGHT
-		dis_when_turned = position.distance_to(Vector3(target_x,0,0))
+		if(input_counter > 14 and pressed_2 == false):
+			if(target_x == CENTER_X):
+				target_x = LEFT_X
+			elif(target_x == RIGHT_X):
+				target_x = CENTER_X
+			pressed_2 = true
+		direction = LEFT
+		input_counter += 1
+		pressed = true
 		
-	if Input.is_action_just_pressed("shoot"):
+	if Input.is_action_just_released("left"):
+		input_counter = 0
+		pressed = false
+		pressed_2 = false
+		
+	if Input.is_action_just_released("right"):
+		input_counter = 0
+		pressed = false
+		pressed_2 = false
+		
+	if Input.is_action_pressed("right"):
+		if(input_counter < 14 and pressed == false):
+			if(target_x == CENTER_X):
+				target_x = RIGHT_X
+			elif(target_x == LEFT_X):
+				target_x = CENTER_X
+			pos_when = position
+		if(input_counter > 14 and pressed_2 == false):	
+			if(target_x == CENTER_X):
+				target_x = RIGHT_X
+			elif(target_x == LEFT_X):
+				target_x = CENTER_X
+			pressed_2 = true
+		direction = RIGHT
+		input_counter += 1
+		pressed = true
+		
+	if Input.is_action_pressed("shoot"):
 		if(!$Timer.is_stopped()):
 			return
 		if($Control/ProgressBar.value != 0 or bullets == 0):
@@ -59,16 +91,21 @@ func get_input(_delta):
 func _physics_process(delta):
 	match(direction):
 		LEFT:
-			if(position.distance_to(Vector3(target_x,0,0)) > dis_when_turned / 2):
-				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
-			else:
+			if(position.distance_to(Vector3(target_x,0,0)) < pos_when.distance_to(Vector3(target_x,0,0)) / 5):
 				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(0), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
-		RIGHT:
-			if(position.distance_to(Vector3(target_x,0,0)) > dis_when_turned / 2):
+			elif(position.distance_to(Vector3(target_x,0,0)) < pos_when.distance_to(Vector3(target_x,0,0)) / 2):
 				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(-20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
-			else:
+			elif(position.distance_to(Vector3(target_x,0,0)) > pos_when.distance_to(Vector3(target_x,0,0)) / 2):
+				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
+		
+		RIGHT:
+			if(position.distance_to(Vector3(target_x,0,0)) < pos_when.distance_to(Vector3(target_x,0,0)) / 5):
 				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(0), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
-	
+			elif(position.distance_to(Vector3(target_x,0,0)) < pos_when.distance_to(Vector3(target_x,0,0)) / 2):
+				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
+			elif(position.distance_to(Vector3(target_x,0,0)) > pos_when.distance_to(Vector3(target_x,0,0)) / 2):
+				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(-20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
+		
 	position.x = lerp(position.x, target_x, SPEED * delta  * get_parent().GLOBAL_SPEED)
 	
 	if($Control/ProgressBar.value != 0):

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bkhqq62fggdnv" path="res://Player/SpaceShip/player.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://cdmmj7xnd3d0e" path="res://Assets/ff/only_NewShip-END.glb" id="2_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://ce5nh7a0lc5mc" path="res://UI/turns/turns.tscn" id="2_r2d7t"]
+[ext_resource type="PackedScene" uid="uid://dyyycu6ys3vo3" path="res://Assets/BinbunVFX_Vol2/ElementalMagicFX/effects/area/vfx_fire_area_01.tscn" id="4_sitbf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kyqiw"]
 size = Vector3(0.3468628, 0.22143555, 1)
@@ -24,7 +25,7 @@ light_energy = 3.0
 omni_range = 50.0
 
 [node name="OmniLight3D7" type="OmniLight3D" parent="." unique_id=1788731946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.314915)
 light_energy = 3.0
 omni_range = 50.0
 
@@ -109,8 +110,11 @@ text = "3
 layout_mode = 1
 
 [node name="Striker" parent="." unique_id=844696940 instance=ExtResource("2_kyqiw")]
-transform = Transform3D(-0.4, 0, -3.4969112e-08, 0, 0.4, 0, 3.4969112e-08, 0, -0.4, 0, 0, 0)
+transform = Transform3D(-0.7, 0, -1.0569706e-07, 0, 0.7, 0, 1.0569706e-07, 0, -0.7, 0, 0, 0)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1392010185]
+
+[node name="VFXFireArea_01" parent="." unique_id=23154919 instance=ExtResource("4_sitbf")]
+script = null
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
