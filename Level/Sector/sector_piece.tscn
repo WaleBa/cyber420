@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://btwyo2d4k0d6l"]
+
+[ext_resource type="Script" uid="uid://bscbwnxblcbh1" path="res://Level/Sector/sector_piece.gd" id="1_mpp2r"]
+[ext_resource type="PackedScene" uid="uid://cyibw34jmj5mj" path="res://Level/Sector/TunelPiece/TunelPiece.tscn" id="2_ubf6y"]
+[ext_resource type="PackedScene" uid="uid://c82q3ljitg1yb" path="res://Level/Sector/LacznikPiece/lacznik_piece.tscn" id="3_qktpt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpp2r"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ubf6y"]
+material = SubResource("StandardMaterial3D_mpp2r")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mpp2r"]
+radius = 0.2613849
+
+[node name="SectorPiece" type="Node3D" unique_id=1234774683]
+script = ExtResource("1_mpp2r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=368761231]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+mesh = SubResource("SphereMesh_ubf6y")
+
+[node name="Area3D" type="Area3D" parent="MeshInstance3D" unique_id=2007515483]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/Area3D" unique_id=457817281]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("SphereShape3D_mpp2r")
+
+[node name="TunelPiece" parent="." unique_id=434877584 instance=ExtResource("2_ubf6y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.07728, 234.75227, 305.1499)
+
+[node name="LacznikPiece" parent="." unique_id=1046083659 instance=ExtResource("3_qktpt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.74413, 234.94684, 306.1355)
+
+[connection signal="area_entered" from="MeshInstance3D/Area3D" to="." method="_on_area_3d_area_entered"]

@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cyibw34jmj5mj"]
+
+[ext_resource type="Script" uid="uid://b7rxcp8l4acqp" path="res://Level/Sector/TunelPiece/tunel_piece.gd" id="1_88jdq"]
+[ext_resource type="PackedScene" uid="uid://ba2isfcsmaglw" path="res://Level/Sector/TunelPiece/battery/battery.tscn" id="2_dtwaa"]
+[ext_resource type="PackedScene" uid="uid://pkvjyx8n5ond" path="res://Level/Sector/TunelPiece/light_obstacle/light_obstacle.tscn" id="3_qpjm3"]
+[ext_resource type="PackedScene" uid="uid://c8a7f5tiuhi6y" path="res://Level/Sector/TunelPiece/hard_obstacle/hard_obstacle.tscn" id="4_gs1bw"]
+[ext_resource type="PackedScene" uid="uid://dpw2qnyhmthum" path="res://Assets/ff/tunel_Textura.glb" id="5_d0u8i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ncvi"]
+size = Vector3(50, 50, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ncvi"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xshno"]
+material = SubResource("StandardMaterial3D_6ncvi")
+size = Vector3(100, 20, 1)
+
+[node name="TunelPiece" type="Node3D" unique_id=434877584]
+script = ExtResource("1_88jdq")
+
+[node name="SpotLight3D" type="OmniLight3D" parent="." unique_id=878154136]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 25, -100)
+visible = false
+light_color = Color(1, 0.68235296, 0.15686275, 1)
+light_energy = 2.5
+omni_range = 90.0
+
+[node name="SpotLight3D2" type="OmniLight3D" parent="." unique_id=1636170634]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 25, -200)
+visible = false
+light_color = Color(1, 0.68235296, 0.15686275, 1)
+light_energy = 2.5
+omni_range = 90.0
+
+[node name="SpotLight3D3" type="OmniLight3D" parent="." unique_id=1038252321]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 25, -300)
+visible = false
+light_color = Color(1, 0.68235296, 0.15686275, 1)
+light_energy = 2.5
+omni_range = 90.0
+
+[node name="obstacles" type="Node3D" parent="." unique_id=723084819]
+
+[node name="Node3D" type="Node3D" parent="obstacles" unique_id=713100582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="right_marker" type="Marker3D" parent="obstacles/Node3D" unique_id=396874885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="battery" parent="obstacles/Node3D/right_marker" unique_id=1315027585 instance=ExtResource("2_dtwaa")]
+
+[node name="LightObstacle" parent="obstacles/Node3D/right_marker" unique_id=1878388571 instance=ExtResource("3_qpjm3")]
+
+[node name="HardObstacle" parent="obstacles/Node3D/right_marker" unique_id=136585053 instance=ExtResource("4_gs1bw")]
+
+[node name="center_marker" type="Marker3D" parent="obstacles/Node3D" unique_id=399628578]
+
+[node name="HardObstacle" parent="obstacles/Node3D/center_marker" unique_id=2000171932 instance=ExtResource("4_gs1bw")]
+
+[node name="LightObstacle" parent="obstacles/Node3D/center_marker" unique_id=1570872718 instance=ExtResource("3_qpjm3")]
+
+[node name="battery" parent="obstacles/Node3D/center_marker" unique_id=33755871 instance=ExtResource("2_dtwaa")]
+
+[node name="left_marker" type="Marker3D" parent="obstacles/Node3D" unique_id=148722738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+
+[node name="HardObstacle" parent="obstacles/Node3D/left_marker" unique_id=1721268909 instance=ExtResource("4_gs1bw")]
+
+[node name="LightObstacle" parent="obstacles/Node3D/left_marker" unique_id=78817278 instance=ExtResource("3_qpjm3")]
+
+[node name="battery" parent="obstacles/Node3D/left_marker" unique_id=1953104388 instance=ExtResource("2_dtwaa")]
+
+[node name="Node3D2" type="Node3D" parent="obstacles" unique_id=1920635714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -150)
+
+[node name="right_marker" type="Marker3D" parent="obstacles/Node3D2" unique_id=1727261823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="HardObstacle" parent="obstacles/Node3D2/right_marker" unique_id=1785520217 instance=ExtResource("4_gs1bw")]
+
+[node name="LightObstacle" parent="obstacles/Node3D2/right_marker" unique_id=862823419 instance=ExtResource("3_qpjm3")]
+
+[node name="battery" parent="obstacles/Node3D2/right_marker" unique_id=1762858672 instance=ExtResource("2_dtwaa")]
+
+[node name="center_marker" type="Marker3D" parent="obstacles/Node3D2" unique_id=651288478]
+
+[node name="HardObstacle" parent="obstacles/Node3D2/center_marker" unique_id=504029276 instance=ExtResource("4_gs1bw")]
+
+[node name="LightObstacle" parent="obstacles/Node3D2/center_marker" unique_id=673374456 instance=ExtResource("3_qpjm3")]
+
+[node name="battery" parent="obstacles/Node3D2/center_marker" unique_id=936279811 instance=ExtResource("2_dtwaa")]
+
+[node name="left_marker" type="Marker3D" parent="obstacles/Node3D2" unique_id=2044648605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+
+[node name="HardObstacle" parent="obstacles/Node3D2/left_marker" unique_id=817285195 instance=ExtResource("4_gs1bw")]
+
+[node name="LightObstacle" parent="obstacles/Node3D2/left_marker" unique_id=1491416629 instance=ExtResource("3_qpjm3")]
+
+[node name="battery" parent="obstacles/Node3D2/left_marker" unique_id=1738970539 instance=ExtResource("2_dtwaa")]
+
+[node name="Node3D3" type="Node3D" parent="obstacles" unique_id=855709080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -250)
+
+[node name="right_marker" type="Marker3D" parent="obstacles/Node3D3" unique_id=525588879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="HardObstacle" parent="obstacles/Node3D3/right_marker" unique_id=1513016685 instance=ExtResource("4_gs1bw")]
+
+[node name="LightObstacle" parent="obstacles/Node3D3/right_marker" unique_id=860629175 instance=ExtResource("3_qpjm3")]
+
+[node name="battery" parent="obstacles/Node3D3/right_marker" unique_id=253272673 instance=ExtResource("2_dtwaa")]
+
+[node name="center_marker" type="Marker3D" parent="obstacles/Node3D3" unique_id=1996000276]
+
+[node name="HardObstacle" parent="obstacles/Node3D3/center_marker" unique_id=742436817 instance=ExtResource("4_gs1bw")]
+
+[node name="LightObstacle" parent="obstacles/Node3D3/center_marker" unique_id=946409441 instance=ExtResource("3_qpjm3")]
+
+[node name="battery" parent="obstacles/Node3D3/center_marker" unique_id=908037530 instance=ExtResource("2_dtwaa")]
+
+[node name="left_marker" type="Marker3D" parent="obstacles/Node3D3" unique_id=928316789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+
+[node name="HardObstacle" parent="obstacles/Node3D3/left_marker" unique_id=782448923 instance=ExtResource("4_gs1bw")]
+
+[node name="LightObstacle" parent="obstacles/Node3D3/left_marker" unique_id=260118059 instance=ExtResource("3_qpjm3")]
+
+[node name="battery" parent="obstacles/Node3D3/left_marker" unique_id=2028350617 instance=ExtResource("2_dtwaa")]
+
+[node name="tunel_Textura" parent="." unique_id=336137954 instance=ExtResource("5_d0u8i")]
+transform = Transform3D(-4.371139e-07, 0, 10, 0, 10, 0, -10, 0, -4.371139e-07, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1719792286]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=551827764]
+visible = false
+shape = SubResource("BoxShape3D_6ncvi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1377642318]
+visible = false
+mesh = SubResource("BoxMesh_xshno")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

@@ -115,7 +115,6 @@ func _physics_process(delta):
 	$Control/points.text = str(points)
 
 func _on_area_entered(area: Area3D) -> void:
-	print("nn")
 	if(area is light_obstacle):
 		pass#get_tree().reload_current_scene()
 	elif(area is hard_obstacle):

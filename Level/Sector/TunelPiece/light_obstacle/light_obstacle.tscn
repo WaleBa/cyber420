@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://pkvjyx8n5ond"]
 
-[ext_resource type="Script" uid="uid://dhvwkw16pducd" path="res://Level/Tunel/light_obstacle/light_obstacle.gd" id="1_3jd57"]
+[ext_resource type="Script" uid="uid://dhvwkw16pducd" path="res://Level/Sector/TunelPiece/light_obstacle/light_obstacle.gd" id="1_3jd57"]
 [ext_resource type="PackedScene" uid="uid://dhjv01q3j0t0n" path="res://Assets/ff/skrzynia.glb" id="2_8hakk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8hakk"]

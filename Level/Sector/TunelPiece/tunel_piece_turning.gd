@@ -6,15 +6,15 @@ var pre_last = false
 var deadend = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	position.z = 500 + 500 + 50
 	show_obstacles(5)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	return
 	position.z -= SPEED * delta * get_parent().GLOBAL_SPEED
-	if(position.z < -500):
-		WCSpawnPool.despawn(self)
 		
 func show_obstacles(number_of : int):
 	hide_obstacles()

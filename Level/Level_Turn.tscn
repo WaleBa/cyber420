@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cju2bp7gc0kb1"]
+
+[ext_resource type="Script" uid="uid://brwjx0s5h5o04" path="res://Level/level_turn.gd" id="1_kuhul"]
+[ext_resource type="PackedScene" uid="uid://ixpbnng1b0ba" path="res://Player/SpaceShip/Player.tscn" id="3_xhp35"]
+[ext_resource type="PackedScene" uid="uid://btwyo2d4k0d6l" path="res://Level/Sector/sector_piece.tscn" id="4_kuhul"]
+[ext_resource type="PackedScene" uid="uid://dp64x7gcrktce" path="res://UI/map/map.tscn" id="5_08bd5"]
+[ext_resource type="Script" uid="uid://bb03bfk0roc18" path="res://Level/interpolated_camera.gd" id="6_hlgr2"]
+
+[sub_resource type="Sky" id="Sky_fuudy"]
+
+[sub_resource type="Environment" id="Environment_xylue"]
+background_mode = 2
+sky = SubResource("Sky_fuudy")
+
+[node name="Level_Turn" type="Node3D" unique_id=1649283944]
+script = ExtResource("1_kuhul")
+
+[node name="Player" parent="." unique_id=920272665 instance=ExtResource("3_xhp35")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1003955792]
+environment = SubResource("Environment_xylue")
+
+[node name="InterpolatedCamera" type="Camera3D" parent="." unique_id=324376222 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7794576, -8.722046)
+script = ExtResource("6_hlgr2")
+target = NodePath("../Player")
+offset = Vector3(0, 2, -18)
+
+[node name="SectorPiece" parent="." unique_id=1234774683 instance=ExtResource("4_kuhul")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 300)
+
+[node name="Map" parent="." unique_id=451833807 instance=ExtResource("5_08bd5")]

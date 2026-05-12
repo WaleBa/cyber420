@@ -85,7 +85,6 @@ func turn_right():
 			queue_redraw()
 func turn_forward():
 	if(current_map_grid.forward == true):
-			print("f ffff")
 			var new_o
 			new_o = current_map_grid.orientation
 			var p = current_map_grid.grid_pos + grid_turns[new_o]
@@ -113,6 +112,10 @@ func get_input(_delta):
 			var p = current_map_grid.grid_pos + grid_turns[new_o]
 			current_map_grid = map_grid[p.x][p.y]
 			queue_redraw()
+	if Input.is_action_just_released("left"):
+		meta_x = null
+		generate_map()
+		queue_redraw()
 
  
 func get_block(obj : map_block, direction : int) -> map_block:
@@ -234,18 +237,15 @@ func choose_and_draw_meta():
 			kk.append(i)
 		elif(n_var == l_var):
 			kk.append(i)
-		print("kk: " + str(kk[0]) + " l_var: " + str(l_var) + " n_var: " + str(n_var))
 		z = kk[randi_range(0, kk.size() - 1)]
 	if(meta_x == null):
 		meta_x = z
 	draw_rect(Rect2(426 + CENTER_OFFSET +meta_x * FULL_OFFSET, 0* FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)			
 
 func _draw():
-	return
 	if(seen == true):
 		return
 	draw_map()
-	print("draw")
 	for y in range(height):
 		for x in range(width):
 			draw_all_per_one(map_grid[x][y])
@@ -254,8 +254,12 @@ func _draw():
 			
 	draw_rect(Rect2(426 + CENTER_OFFSET + int(width / 2) * FULL_OFFSET, height* FULL_OFFSET - CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)				
 	draw_rect(Rect2(426 + CENTER_OFFSET +current_map_grid.grid_pos.x * FULL_OFFSET, current_map_grid.grid_pos.y * FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.YELLOW, true, -1)					
-	print("current_map_grid_pos: " + str(current_map_grid.grid_pos))
 
 func rd():
-	print("redraw")
+	queue_redraw()
+
+
+func _on_timer_timeout() -> void:
+	#seen = true
+	$Control/Panel.visible = false
 	queue_redraw()

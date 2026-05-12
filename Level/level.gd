@@ -1,4 +1,7 @@
 extends Node3D
+
+var sector = preload("res://Level/Sector/sector_piece.tscn")
+
 var spawning = true
 const LEFT_X = 20.0
 const RIGHT_X= -20.0
@@ -19,13 +22,18 @@ enum {
 }
 
 @export var tunel_scene : PackedScene
-var left_pieces = 33
+var left_pieces = 3
 var difficulty = 4
 var GLOBAL_SPEED = 1.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	WCSpawnPool.refill(tunel_scene, 99)
-
+	
+func spawn_sector() -> void:
+	var tunel_count
+	if($Map.current_map_grid.deadend == true):
+		tunel_count = 1
+			
 
 func _on_timer_timeout() -> void:
 	if(spawning == false):
@@ -81,11 +89,11 @@ func ccc():
 		left_pieces = 1
 		deadend = true
 	else:
-		left_pieces = 33
+		left_pieces = 3
 	
 	$Map.rd()
 	$Player.hide_arrows()
-	
+
 func print_chuj(z): 
 	print("red_block: " + str($Map.current_map_grid.grid_pos)+ "  ...  " + str(z))
 func cc():

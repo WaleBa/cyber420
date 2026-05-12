@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bulvaeed76a0m"]
+
+[ext_resource type="Script" uid="uid://6fdclom7hypa" path="res://Level/Sector/DeadendPiece/deadend_piece.gd" id="1_viyfp"]
+[ext_resource type="PackedScene" uid="uid://dwmyav7w3syvt" path="res://Assets/Striker.gltf" id="2_xn23a"]
+
+[node name="DeadendPiece" type="Node3D" unique_id=1266945127]
+script = ExtResource("1_viyfp")
+
+[node name="Striker" parent="." unique_id=582870428 instance=ExtResource("2_xn23a")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
