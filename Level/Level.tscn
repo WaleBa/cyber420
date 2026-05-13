@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ixpbnng1b0ba" path="res://Player/SpaceShip/Player.tscn" id="1_0ba56"]
 [ext_resource type="Script" uid="uid://bn7mwog2bl8kd" path="res://Level/level.gd" id="1_8rbpu"]
 [ext_resource type="PackedScene" uid="uid://cyibw34jmj5mj" path="res://Level/Tunel/TunelPiece/TunelPiece.tscn" id="2_5noo7"]
+[ext_resource type="PackedScene" uid="uid://bpwjai3265oii" path="res://Level/sector.tscn" id="2_j3llj"]
 [ext_resource type="PackedScene" uid="uid://b1wco61g8a1p2" path="res://Level/Tunel/Wall/Wall.tscn" id="4_fuudy"]
 [ext_resource type="PackedScene" uid="uid://dp64x7gcrktce" path="res://UI/map/map.tscn" id="4_xylue"]
 [ext_resource type="Script" uid="uid://bb03bfk0roc18" path="res://Level/interpolated_camera.gd" id="6_u0wck"]
@@ -15,6 +16,7 @@ sky = SubResource("Sky_fuudy")
 
 [node name="Level" type="Node3D" unique_id=1649283944]
 script = ExtResource("1_8rbpu")
+sector_scene = ExtResource("2_j3llj")
 tunel_scene = ExtResource("2_5noo7")
 
 [node name="Player" parent="." unique_id=920272665 instance=ExtResource("1_0ba56")]
@@ -25,6 +27,7 @@ autostart = true
 
 [node name="Wall" parent="." unique_id=1341773448 instance=ExtResource("4_fuudy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 1000)
+visible = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1003955792]
 environment = SubResource("Environment_xylue")

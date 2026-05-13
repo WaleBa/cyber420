@@ -29,6 +29,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.314915)
 light_energy = 3.0
 omni_range = 50.0
 
+[node name="OmniLight3D8" type="OmniLight3D" parent="." unique_id=1728381512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.314915)
+light_energy = 50.0
+omni_range = 1000.0
+
 [node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=888937339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
 light_energy = 3.0
@@ -115,6 +120,6 @@ transform = Transform3D(-0.7, 0, -1.0569706e-07, 0, 0.7, 0, 1.0569706e-07, 0, -0
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1392010185]
 
 [node name="VFXFireArea_01" parent="." unique_id=23154919 instance=ExtResource("4_sitbf")]
-script = null
+visible = false
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

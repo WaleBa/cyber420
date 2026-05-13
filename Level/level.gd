@@ -18,16 +18,35 @@ enum {
 	DOWN,
 }
 
+@export var sector_scene : PackedScene
 @export var tunel_scene : PackedScene
 var left_pieces = 33
 var difficulty = 4
 var GLOBAL_SPEED = 1.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	WCSpawnPool.refill(tunel_scene, 99)
+	spawn_sector()#WCSpawnPool.refill(tunel_scene, 99)
+
+func spawn_sector():
+	var sector = sector_scene.instantiate()
+	sector.position = Vector3(0,0,800)
+	sector.leading = true
+	add_child(sector)
+
+
+
+
+
+
+
+
+
+
+
 
 
 func _on_timer_timeout() -> void:
+	return
 	if(spawning == false):
 		return
 	if(left_pieces == 0):
@@ -58,6 +77,7 @@ func _on_timer_timeout() -> void:
 	left_pieces -= 1
 
 func ccc():
+	return
 	if(spawning == false):
 		return
 	if($Map.current_map_grid.forward == true and $Map.current_map_grid.left == false and $Map.current_map_grid.right == false):
@@ -87,8 +107,10 @@ func ccc():
 	$Player.hide_arrows()
 	
 func print_chuj(z): 
+	return
 	print("red_block: " + str($Map.current_map_grid.grid_pos)+ "  ...  " + str(z))
 func cc():
+	return
 	if($Map.current_map_grid.forward == true and $Map.current_map_grid.left == false and $Map.current_map_grid.right == false):
 		print("cc f")
 		return	

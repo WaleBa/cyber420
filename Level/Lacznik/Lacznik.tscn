@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://j015r4io5p5q"]
+
+[ext_resource type="PackedScene" uid="uid://c4ydr50wdvoia" path="res://Assets/3d assety/lacznik_z_wiatrakami.glb" id="1_0a8b8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hexf"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_6xsn8"]
+material = SubResource("StandardMaterial3D_4hexf")
+
+[node name="Lacznik" type="Node3D" unique_id=1247117499]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="lacznik_z_wiatrakami" parent="." unique_id=1243059280 instance=ExtResource("1_0a8b8")]
+transform = Transform3D(-4.371139e-07, 0, -10, 0, 10, 0, 10, 0, -4.371139e-07, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1058677808]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -20, 0)
+mesh = SubResource("SphereMesh_6xsn8")
