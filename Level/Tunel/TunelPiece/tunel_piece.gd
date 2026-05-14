@@ -4,9 +4,11 @@ const SPEED = 100
 var last = false
 var pre_last = false
 var deadend = false
+var difficulty = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass#show_obstacles(5)
+	if(difficulty != 0):
+		show_obstacles(difficulty)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass

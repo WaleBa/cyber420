@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ixpbnng1b0ba" path="res://Player/SpaceShip/Player.tscn" id="1_0ba56"]
 [ext_resource type="Script" uid="uid://bn7mwog2bl8kd" path="res://Level/level.gd" id="1_8rbpu"]
 [ext_resource type="PackedScene" uid="uid://cyibw34jmj5mj" path="res://Level/Tunel/TunelPiece/TunelPiece.tscn" id="2_5noo7"]
-[ext_resource type="PackedScene" uid="uid://bpwjai3265oii" path="res://Level/sector.tscn" id="2_j3llj"]
+[ext_resource type="PackedScene" uid="uid://bo4awavu22opn" path="res://Level/sector.tscn" id="2_j3llj"]
 [ext_resource type="PackedScene" uid="uid://b1wco61g8a1p2" path="res://Level/Tunel/Wall/Wall.tscn" id="4_fuudy"]
 [ext_resource type="PackedScene" uid="uid://dp64x7gcrktce" path="res://UI/map/map.tscn" id="4_xylue"]
 [ext_resource type="Script" uid="uid://bb03bfk0roc18" path="res://Level/interpolated_camera.gd" id="6_u0wck"]

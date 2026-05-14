@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://j015r4io5p5q"]
 
 [ext_resource type="PackedScene" uid="uid://c4ydr50wdvoia" path="res://Assets/3d assety/lacznik_z_wiatrakami.glb" id="1_0a8b8"]
+[ext_resource type="Script" uid="uid://c845vu2vnvgqb" path="res://Level/Lacznik/lacznik.gd" id="1_4hexf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hexf"]
 albedo_color = Color(0, 1, 1, 1)
@@ -8,8 +9,11 @@ albedo_color = Color(0, 1, 1, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_6xsn8"]
 material = SubResource("StandardMaterial3D_4hexf")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_6xsn8"]
+
 [node name="Lacznik" type="Node3D" unique_id=1247117499]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("1_4hexf")
 
 [node name="lacznik_z_wiatrakami" parent="." unique_id=1243059280 instance=ExtResource("1_0a8b8")]
 transform = Transform3D(-4.371139e-07, 0, -10, 0, 10, 0, 10, 0, -4.371139e-07, 0, 0, 0)
@@ -17,3 +21,11 @@ transform = Transform3D(-4.371139e-07, 0, -10, 0, 10, 0, 10, 0, -4.371139e-07, 0
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1058677808]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -20, 0)
 mesh = SubResource("SphereMesh_6xsn8")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1669208702]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 0, -30)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=542165914]
+shape = SubResource("BoxShape3D_6xsn8")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

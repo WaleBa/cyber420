@@ -29,7 +29,8 @@ func _ready() -> void:
 
 func spawn_sector():
 	var sector = sector_scene.instantiate()
-	sector.position = Vector3(0,0,800)
+	sector.position = Vector3(0,0,1500)
+	sector.block = $Map.current_map_grid
 	sector.leading = true
 	add_child(sector)
 

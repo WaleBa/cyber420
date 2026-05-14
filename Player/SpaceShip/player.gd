@@ -1,5 +1,5 @@
 extends Area3D
-
+class_name Player
 var projectile = preload("res://Player/projectile/projectile.tscn")
 var points = 0
 const LEFT_X = 20.0
@@ -15,6 +15,10 @@ var direction
 var bullets = 10
 var pos_when
 
+var turning_right = false
+var turning_left = false
+var to_rotate = 180
+var turning_speed = 1.0
 enum {
 	RIGHT,
 	LEFT
@@ -89,6 +93,30 @@ func get_input(_delta):
 		$AudioStreamPlayer3D.play()
 
 func _physics_process(delta):
+	if(turning_right):
+		if(to_rotate == 0):
+			turning_right = false
+			to_rotate = 180
+		elif(to_rotate <= 90):
+			rotation.z = lerp(rotation.z, deg_to_rad(0), SPEED * delta)#rotate(Vector3(0,0,1), deg_to_rad(-2))
+			to_rotate -= 1
+			turning_speed = lerp(turning_speed, 2.0, 0.01)
+		elif(to_rotate > 90):
+			rotation.z = lerp(rotation.z, deg_to_rad(90),turning_speed* SPEED* delta)#rotate(Vector3(0,0,1), deg_to_rad(2))
+			to_rotate -= 1
+			turning_speed = lerp(turning_speed, 2.0, 0.01)
+	if(turning_left):
+		if(to_rotate == 0):
+			turning_left = false
+			to_rotate = 180
+		elif(to_rotate <= 90):
+			rotation.z = lerp(rotation.z, deg_to_rad(0), SPEED * delta)#rotate(Vector3(0,0,1), deg_to_rad(-2))
+			to_rotate -= 1
+			turning_speed = lerp(turning_speed, 2.0, 0.01)
+		elif(to_rotate > 90):
+			rotation.z = lerp(rotation.z, deg_to_rad(-90),turning_speed* SPEED* delta)#rotate(Vector3(0,0,1), deg_to_rad(2))
+			to_rotate -= 1
+			turning_speed = lerp(turning_speed, 2.0, 0.01)
 	match(direction):
 		LEFT:
 			if(position.distance_to(Vector3(target_x,0,0)) < pos_when.distance_to(Vector3(target_x,0,0)) / 5):
@@ -105,7 +133,6 @@ func _physics_process(delta):
 				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
 			elif(position.distance_to(Vector3(target_x,0,0)) > pos_when.distance_to(Vector3(target_x,0,0)) / 2):
 				$Striker.rotation.z = lerp($Striker.rotation.z, deg_to_rad(-20), SPEED * 3 * delta * get_parent().GLOBAL_SPEED)
-		
 	position.x = lerp(position.x, target_x, SPEED * delta  * get_parent().GLOBAL_SPEED)
 	
 	if($Control/ProgressBar.value != 0):
