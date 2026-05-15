@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d1y70aywxivm3" path="res://Level/sector.gd" id="1_nqslb"]
 [ext_resource type="PackedScene" uid="uid://cyibw34jmj5mj" path="res://Level/Tunel/TunelPiece/TunelPiece.tscn" id="2_piuir"]
 [ext_resource type="PackedScene" uid="uid://j015r4io5p5q" path="res://Level/Lacznik/Lacznik.tscn" id="3_r5jkf"]
+[ext_resource type="PackedScene" uid="uid://c7tq6knd2ty3i" path="res://Level/zauek/ZauekPiece.tscn" id="4_pewac"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7lwtg"]
 
@@ -16,6 +17,7 @@ material = SubResource("StandardMaterial3D_nqslb")
 script = ExtResource("1_nqslb")
 tunel_scene = ExtResource("2_piuir")
 lacznik_scene = ExtResource("3_r5jkf")
+zauek_scene = ExtResource("4_pewac")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=460808342]
 

@@ -2,10 +2,10 @@ extends Control
 
 var current_map_grid
 var map_grid: Array[Array] = []
-var width: int = 5
-var height: int = 5
+var width: int = 3
+var height: int = 3
 var MAP_OFFSET = 426
-var seen = false
+var seen = true
 var FULL_OFFSET
 var CENTER_OFFSET
 
@@ -50,7 +50,7 @@ func generate_map():
 		var obj = to_set_pool.get(randi_range(0, to_set_pool.size() - 1))
 		spread_block(obj)
 		
-func draw_map():
+func set_offsets():
 	var z
 	var n_off
 	if(width > height):
@@ -65,12 +65,20 @@ func draw_map():
 	if(width < height):
 		MAP_OFFSET = 426 + (height - width) * CENTER_OFFSET*2# + CENTER_OFFSET * n_off + CENTER_OFFSET * 3
 func _ready():
-	generate_map()
+	pass#generate_map()
 	#draw_map()
 
 func _process(delta: float) -> void:
 	if(current_map_grid.grid_pos.x == meta_x and current_map_grid.grid_pos.y == 0):
 		print("WIN WIN WIN WIN WIN")
+		if(height - width == 2):
+			width += 2
+		else:
+			height += 1
+		generate_map()
+		draw_map()
+		get_parent().spawn_sector_2()
+		$Timer.start()
 	get_input(delta)
 	
 func turn_left():
@@ -254,10 +262,11 @@ func _draw():
 
 	if(seen == true):
 		return
-	draw_map()
+	set_offsets()
+	#draw_map()
 	print("draw")
-	for y in range(height):
-		for x in range(width):
+	for x in range(width):
+		for y in range(height):
 			draw_all_per_one(map_grid[x][y])
 			##print(map_grid[x][y].grid_pos)
 	choose_and_draw_meta()
@@ -269,3 +278,13 @@ func _draw():
 func rd():
 	print("redraw")
 	queue_redraw()
+
+func draw_map():
+	seen = false
+	queue_redraw()
+	$Control/Panel.visible = true
+	
+func _on_timer_timeout() -> void:
+	seen = true
+	queue_redraw()
+	$Control/Panel.visible = false

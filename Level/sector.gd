@@ -4,6 +4,7 @@ class_name Sector
 
 @export var tunel_scene : PackedScene
 @export var lacznik_scene : PackedScene
+@export var zauek_scene : PackedScene
 
 var SPEED = 100
 var next_position = Vector3(0,0,0)
@@ -13,9 +14,9 @@ var turning_right = false
 var turning_forward = false
 var to_rotate = 90
 
-var sector_forward
-var sector_left
-var sector_right
+var sector_forward = null
+var sector_left = null
+var sector_right = null
 enum {
 	O_LEFT,
 	O_FORWARD,
@@ -55,6 +56,8 @@ func evolve():
 		spawn_wall(LEFT_X)
 	if(block.forward):
 		spawn_sector(CENTER_X)#	else:
+	else:
+		spawn_zauek()
 	
 	print(str(sector_left) + " .. " + str(sector_right) + " .. " + str(sector_forward))
 	print(str(block.left) + " .. " + str(block.right) + " .. " + str(block.forward))
@@ -125,6 +128,13 @@ func spawn_wall(side : int):
 			var tunel = tunel_scene.instantiate()
 			tunel.position  =  Vector3(80,0,-150)
 			$Pieces.add_child(tunel)
+func spawn_zauek():
+	next_position += Vector3(0,0,300 + 300 + 300)
+		
+	var zauek = zauek_scene.instantiate()
+	zauek.position = next_position
+	$Pieces.add_child(zauek)
+			
 func spawn_tunel():
 	
 	next_position -= Vector3(0,0,300)
@@ -184,13 +194,13 @@ func spawn_sector(side : int):
 	
 func turn():
 	var player = get_tree().root.get_node("Level").get_node("Player")
-	if(player.target_x == LEFT_X):
+	if(player.target_x == LEFT_X and sector_left != null):
 		player.turning_left = true
 		turning_left = true
-	elif(player.target_x == RIGHT_X):
+	elif(player.target_x == RIGHT_X and sector_right != null):
 		player.turning_right = true
 		turning_right = true
-	elif(player.target_x == CENTER_X):
+	elif(player.target_x == CENTER_X and sector_forward != null):
 		turning_forward = true
 	
 func pp():

@@ -25,11 +25,20 @@ var difficulty = 4
 var GLOBAL_SPEED = 1.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$Map.generate_map()
+	$Map.draw_map()
 	spawn_sector()#WCSpawnPool.refill(tunel_scene, 99)
 
 func spawn_sector():
 	var sector = sector_scene.instantiate()
 	sector.position = Vector3(0,0,1500)
+	sector.block = $Map.current_map_grid
+	sector.leading = true
+	add_child(sector)
+
+func spawn_sector_2():
+	var sector = sector_scene.instantiate()
+	sector.position = Vector3(0,0,1500 * 2)
 	sector.block = $Map.current_map_grid
 	sector.leading = true
 	add_child(sector)
