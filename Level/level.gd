@@ -28,7 +28,8 @@ func _ready() -> void:
 	$Map.generate_map()
 	$Map.draw_map()
 	spawn_sector()#WCSpawnPool.refill(tunel_scene, 99)
-
+func death():
+	get_tree().reload_current_scene()
 func spawn_sector():
 	var sector = sector_scene.instantiate()
 	sector.position = Vector3(0,0,1500)

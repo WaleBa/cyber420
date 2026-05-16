@@ -144,9 +144,9 @@ func _physics_process(delta):
 func _on_area_entered(area: Area3D) -> void:
 	print("nn")
 	if(area is light_obstacle):
-		pass#get_tree().reload_current_scene()
+		get_tree().root.get_node("Level").death()
 	elif(area is hard_obstacle):
-		pass#get_tree().reload_current_scene()
+		get_tree().root.get_node("Level").death()
 	elif(area is battery):
 		bullets += 1
 		$Control/Label.text = str(bullets)
