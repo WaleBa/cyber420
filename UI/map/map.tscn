@@ -28,8 +28,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+<<<<<<< HEAD
 [node name="Timer" type="Timer" parent="." unique_id=553319757]
 wait_time = 5.0
+=======
+[node name="Timer" type="Timer" parent="." unique_id=1663315086]
+wait_time = 7.0
+>>>>>>> turns
 one_shot = true
 autostart = true
 

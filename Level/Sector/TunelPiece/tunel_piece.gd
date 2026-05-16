@@ -4,10 +4,16 @@ const SPEED = 100
 var last = false
 var pre_last = false
 var deadend = false
+var difficulty = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+<<<<<<< HEAD:Level/Sector/TunelPiece/tunel_piece.gd
 	show_obstacles(5)
 	print("tuneL pos: " + str(position) + "scale; " + str(scale))
+=======
+	if(difficulty != 0):
+		show_obstacles(difficulty)
+>>>>>>> turns:Level/Tunel/TunelPiece/tunel_piece.gd
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass

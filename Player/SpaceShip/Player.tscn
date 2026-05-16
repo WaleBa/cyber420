@@ -29,6 +29,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.314915)
 light_energy = 3.0
 omni_range = 50.0
 
+[node name="OmniLight3D8" type="OmniLight3D" parent="." unique_id=1728381512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.314915)
+light_energy = 50.0
+omni_range = 1000.0
+
 [node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=888937339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
 light_energy = 3.0
