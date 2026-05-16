@@ -33,6 +33,11 @@ visible = false
 environment = SubResource("Environment_xylue")
 
 [node name="Map" parent="." unique_id=451833807 instance=ExtResource("4_xylue")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+grow_vertical = 1
 
 [node name="InterpolatedCamera" type="Camera3D" parent="." unique_id=324376222 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7794576, -8.722046)

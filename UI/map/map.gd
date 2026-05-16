@@ -63,7 +63,7 @@ func set_offsets():
 	CENTER_OFFSET = FULL_OFFSET / 4
  
 	if(width < height):
-		MAP_OFFSET = 426 + (height - width) * CENTER_OFFSET*2# + CENTER_OFFSET * n_off + CENTER_OFFSET * 3
+		MAP_OFFSET = (height - width) * CENTER_OFFSET*2# + CENTER_OFFSET * n_off + CENTER_OFFSET * 3
 func _ready():
 	pass#generate_map()
 	#draw_map()
@@ -194,7 +194,7 @@ func spread_block(obj : map_block):
 	to_set_pool.pop_at(to_set_pool.find(obj))
 
 func draw_obj(obj : map_block, dir : int):
-	var obj_pos_a = Vector2(MAP_OFFSET + CENTER_OFFSET + obj.grid_pos.x * FULL_OFFSET+ CENTER_OFFSET, CENTER_OFFSET + obj.grid_pos.y * FULL_OFFSET+ CENTER_OFFSET)
+	var obj_pos_a = Vector2(obj.grid_pos.x * FULL_OFFSET+ CENTER_OFFSET- FULL_OFFSET - CENTER_OFFSET, CENTER_OFFSET + obj.grid_pos.y * FULL_OFFSET+ CENTER_OFFSET)
 	var target_pos_a = obj_pos_a + grid_turns[dir] * FULL_OFFSET
 	
 	var offset = Vector2(CENTER_OFFSET, 0)
@@ -231,7 +231,7 @@ func draw_all_per_one(obj : map_block):
 
 func choose_and_draw_meta():
 	if(meta_x != null):
-		draw_rect(Rect2(MAP_OFFSET + CENTER_OFFSET +meta_x * FULL_OFFSET, 0* FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)			
+		draw_rect(Rect2(meta_x * FULL_OFFSET- FULL_OFFSET - CENTER_OFFSET, 0* FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)			
 		return
 	var zz = []
 	var kk = [0]
@@ -256,7 +256,7 @@ func choose_and_draw_meta():
 		z = kk[randi_range(0, kk.size() - 1)]
 	if(meta_x == null):
 		meta_x = z
-	draw_rect(Rect2(MAP_OFFSET + CENTER_OFFSET +meta_x * FULL_OFFSET, 0* FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)			
+	draw_rect(Rect2(meta_x * FULL_OFFSET- FULL_OFFSET - CENTER_OFFSET, 0* FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)			
 
 func _draw():
 
@@ -271,8 +271,8 @@ func _draw():
 			##print(map_grid[x][y].grid_pos)
 	choose_and_draw_meta()
 			
-	draw_rect(Rect2(MAP_OFFSET + CENTER_OFFSET + int(width / 2) * FULL_OFFSET, height* FULL_OFFSET - CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)				
-	draw_rect(Rect2(MAP_OFFSET + CENTER_OFFSET +current_map_grid.grid_pos.x * FULL_OFFSET, current_map_grid.grid_pos.y * FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.YELLOW, true, -1)					
+	draw_rect(Rect2( int(width / 2) * FULL_OFFSET - FULL_OFFSET - CENTER_OFFSET, height* FULL_OFFSET - CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)				
+	draw_rect(Rect2(current_map_grid.grid_pos.x * FULL_OFFSET- FULL_OFFSET - CENTER_OFFSET, current_map_grid.grid_pos.y * FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.YELLOW, true, -1)					
 	print("current_map_grid_pos: " + str(current_map_grid.grid_pos))
 
 func rd():
