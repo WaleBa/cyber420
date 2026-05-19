@@ -126,3 +126,7 @@ func cc():
 		print("cc f")
 		return	
 	$Player.show_arrows($Map.current_map_grid.left, $Map.current_map_grid.right, $Map.current_map_grid.forward)
+
+
+func _on_show_timer_timeout() -> void:
+	pass # Replace with function body.

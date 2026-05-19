@@ -66,6 +66,8 @@ func set_offsets():
 	if(width < height):
 		MAP_OFFSET = (height - width) * CENTER_OFFSET*2# + CENTER_OFFSET * n_off + CENTER_OFFSET * 3
 func _ready():
+	draw_map()
+	$HideTimer.start()
 	pass#generate_map()
 	#draw_map()
 
@@ -77,9 +79,8 @@ func _process(delta: float) -> void:
 		else:
 			height += 1
 		generate_map()
-		draw_map()
 		get_parent().spawn_sector_2()
-		$Timer.start()
+		$ShowTimer.start()
 	get_input(delta)
 	
 func turn_left():
@@ -285,6 +286,17 @@ func draw_map():
 	$Control/Panel.visible = true
 	
 func _on_timer_timeout() -> void:
+	seen = true
+	queue_redraw()
+	$Control/Panel.visible = false
+
+
+func _on_show_timer_timeout() -> void:
+	draw_map()
+	$HideTimer.start()
+
+
+func _on_hide_timer_timeout() -> void:
 	seen = true
 	queue_redraw()
 	$Control/Panel.visible = false
