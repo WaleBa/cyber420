@@ -2,8 +2,8 @@ extends Control
 
 var current_map_grid
 var map_grid: Array[Array] = []
-var width: int = 9
-var height: int = 9
+var width: int = 3
+var height: int = 3
 var MAP_OFFSET = 426
 var seen = true
 var FULL_OFFSET
@@ -258,7 +258,6 @@ func choose_and_draw_meta():
 	if(meta_x == null):
 		meta_x = z
 	draw_rect(Rect2(-(width/2) * FULL_OFFSET + meta_x * FULL_OFFSET - CENTER_OFFSET, 0* FULL_OFFSET + CENTER_OFFSET,2*CENTER_OFFSET,2*CENTER_OFFSET),Color.GREEN, true, -1)			
-
 func _draw():
 
 	if(seen == true):

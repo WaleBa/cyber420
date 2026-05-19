@@ -57,7 +57,8 @@ func evolve():
 	if(block.forward):
 		spawn_sector(CENTER_X)#	else:
 	else:
-		spawn_zauek()
+		if(block.grid_pos != Vector2(get_tree().root.get_node("Level").get_node("Map").meta_x, 0)):
+			spawn_zauek()
 	
 	print(str(sector_left) + " .. " + str(sector_right) + " .. " + str(sector_forward))
 	print(str(block.left) + " .. " + str(block.right) + " .. " + str(block.forward))
