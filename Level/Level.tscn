@@ -26,8 +26,12 @@ tunel_scene = ExtResource("2_5noo7")
 
 [node name="Player" parent="." unique_id=920272665 instance=ExtResource("1_0ba56")]
 
-[node name="Timer" type="Timer" parent="." unique_id=447201389]
+[node name="hideTimer" type="Timer" parent="." unique_id=447201389]
 wait_time = 3.0
+autostart = true
+
+[node name="showTimer" type="Timer" parent="." unique_id=593889349]
+wait_time = 6.0
 autostart = true
 
 [node name="Wall" parent="." unique_id=1341773448 instance=ExtResource("4_fuudy")]
@@ -38,11 +42,18 @@ visible = false
 environment = SubResource("Environment_xylue")
 
 [node name="Map" parent="." unique_id=451833807 instance=ExtResource("4_xylue")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+grow_vertical = 1
 
 [node name="InterpolatedCamera" type="Camera3D" parent="." unique_id=324376222 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7794576, -8.722046)
+current = true
 script = ExtResource("6_u0wck")
 target = NodePath("../Player")
-offset = Vector3(0, 2, -18)
+offset = Vector3(0, 6, -18)
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="hideTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="showTimer" to="." method="_on_show_timer_timeout"]
