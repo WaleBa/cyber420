@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://btk4buu3sfjjy"]
+
+[ext_resource type="Script" uid="uid://c4akugnodvbn2" path="res://Level/Sector/TunelPiece/hard_obstacle/hard_obstacle.gd" id="1_4t624"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g6gkd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4h7ry"]
+
+[node name="HardObstacle" type="Area3D" unique_id=1878388571]
+script = ExtResource("1_4t624")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2014035584]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("BoxShape3D_g6gkd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=267328388]
+transform = Transform3D(10, 0, 0, 0, 20, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("BoxMesh_4h7ry")

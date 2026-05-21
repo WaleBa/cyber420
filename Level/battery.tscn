@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bvm4uuy5jbmh"]
+
+[ext_resource type="Script" uid="uid://cnwkjj28ecjr0" path="res://Level/Sector/TunelPiece/battery/battery.gd" id="1_acxjc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjabg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_owmlp"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jclei"]
+material = SubResource("StandardMaterial3D_owmlp")
+
+[node name="battery" type="Area3D" unique_id=1496612435]
+script = ExtResource("1_acxjc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1999078577]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("BoxShape3D_mjabg")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=493894021]
+light_color = Color(0, 1, 0, 1)
+light_energy = 5.0
+omni_range = 45.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1735169621]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("BoxMesh_jclei")

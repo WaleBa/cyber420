@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bkgmafg7xc1x8"]
+
+[ext_resource type="Script" uid="uid://dhvwkw16pducd" path="res://Level/Sector/TunelPiece/light_obstacle/light_obstacle.gd" id="1_7xw35"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8hakk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7jr1v"]
+
+[node name="LightObstacle" type="Area3D" unique_id=1878388571]
+script = ExtResource("1_7xw35")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2014035584]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("BoxShape3D_8hakk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1526824631]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("BoxMesh_7jr1v")

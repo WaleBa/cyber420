@@ -142,6 +142,7 @@ func _physics_process(delta):
 	$Control/points.text = str(points)
 
 func _on_area_entered(area: Area3D) -> void:
+	return
 	if(area is light_obstacle):
 		get_tree().root.get_node("Level").death()
 	elif(area is hard_obstacle):
