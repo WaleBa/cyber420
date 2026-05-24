@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bu62ha1gv5bhk" path="res://TunelPiece.tscn" id="3_2u31w"]
 [ext_resource type="PackedScene" uid="uid://bkgmafg7xc1x8" path="res://Level/light_obstacle.tscn" id="3_bkoy5"]
 [ext_resource type="PackedScene" uid="uid://bvm4uuy5jbmh" path="res://Level/battery.tscn" id="4_ca3e7"]
+[ext_resource type="PackedScene" uid="uid://cty8h1fvefu0j" path="res://void.tscn" id="6_bkoy5"]
 [ext_resource type="Script" uid="uid://bb03bfk0roc18" path="res://Level/interpolated_camera.gd" id="6_r0owu"]
 [ext_resource type="PackedScene" uid="uid://ixpbnng1b0ba" path="res://Player/SpaceShip/Player.tscn" id="7_bkoy5"]
 
@@ -16,6 +17,7 @@ hard_obstacle_scene = ExtResource("2_r0owu")
 light_obstacle_scene = ExtResource("3_bkoy5")
 battery_scene = ExtResource("4_ca3e7")
 tunel_scene = ExtResource("3_2u31w")
+void_scene = ExtResource("6_bkoy5")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1284149754]
 environment = SubResource("Environment_kkogf")
@@ -23,6 +25,6 @@ environment = SubResource("Environment_kkogf")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2045693233 node_paths=PackedStringArray("target")]
 script = ExtResource("6_r0owu")
 target = NodePath("../Player")
-offset = Vector3(0, -4, 17)
+offset = Vector3(0, -8, 17)
 
 [node name="Player" parent="." unique_id=920272665 instance=ExtResource("7_bkoy5")]

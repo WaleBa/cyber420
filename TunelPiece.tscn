@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bu62ha1gv5bhk"]
 
-[ext_resource type="Script" uid="uid://c1i1sl77jw3bf" path="res://tunel_piece.gd" id="1_s2j5j"]
+[ext_resource type="Script" uid="uid://b7rxcp8l4acqp" path="res://tunel_piece.gd" id="1_s2j5j"]
 [ext_resource type="PackedScene" uid="uid://4u8r8gifva47" path="res://Assets/GLTF_y/LOCATION_tunel.glb" id="2_pt3t8"]
 [ext_resource type="PackedScene" uid="uid://btk4buu3sfjjy" path="res://Level/hard_obstacle.tscn" id="2_rg437"]
 [ext_resource type="PackedScene" uid="uid://bkgmafg7xc1x8" path="res://Level/light_obstacle.tscn" id="3_cfidt"]
 [ext_resource type="PackedScene" uid="uid://bvm4uuy5jbmh" path="res://Level/battery.tscn" id="4_dwwcb"]
+[ext_resource type="PackedScene" uid="uid://cty8h1fvefu0j" path="res://void.tscn" id="5_rg437"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6ncvi"]
 size = Vector3(50, 50, 10)
@@ -28,6 +29,7 @@ script = ExtResource("1_s2j5j")
 hard_obstacle_scene = ExtResource("2_rg437")
 light_obstacle_scene = ExtResource("3_cfidt")
 battery_scene = ExtResource("4_dwwcb")
+Void = ExtResource("5_rg437")
 
 [node name="SpotLight3D" type="OmniLight3D" parent="." unique_id=878154136]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 25, -100)

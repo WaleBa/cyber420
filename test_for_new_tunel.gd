@@ -5,6 +5,7 @@ var GLOBAL_SPEED = 100
 @export var light_obstacle_scene : PackedScene
 @export var battery_scene : PackedScene
 @export var tunel_scene : PackedScene
+@export var void_scene : PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,6 +13,7 @@ func _ready() -> void:
 	WCSpawnPool.refill(light_obstacle_scene, 45)
 	WCSpawnPool.refill(battery_scene, 45)
 	WCSpawnPool.refill(tunel_scene, 3)
+	WCSpawnPool.refill(void_scene, 45)
 	spawn_tunel()
 	
 func spawn_tunel():
