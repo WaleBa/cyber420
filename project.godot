@@ -15,7 +15,7 @@ wc_spawn_pool/max_waiting=100
 [application]
 
 config/name="cyber67"
-run/main_scene="uid://bw4up2ittvgnw"
+run/main_scene="uid://b7ce6qij82ifj"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -8,4 +8,5 @@
 script = ExtResource("1_u8be3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1142931776]
+visible = false
 mesh = SubResource("PrismMesh_u8be3")
